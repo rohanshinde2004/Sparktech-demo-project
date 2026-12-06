@@ -14,5 +14,12 @@ pipeline {
                     '''
             }
         }
+        stage('Run Docker Container'){
+            steps{
+                sh '''
+                    docker run -d -p 8086:8080 --name sparktech-demo-container sparktech-demo:v1.0
+                    '''
+            }
+        }
     }
 }
